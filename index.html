@@ -126,14 +126,109 @@
       }
 
       html.dark #offer-banner {
-        background-color: rgba(245, 158, 11, 0.18) !important;
-        border-color: rgba(245, 158, 11, 0.32) !important;
+        background: linear-gradient(105deg, #1e1b4b 0%, #312e81 48%, #431407 100%) !important;
+        border-color: rgba(251, 146, 60, 0.55) !important;
+      }
+
+      html.dark #offer-banner .offer-kicker { color: #fed7aa !important; }
+      html.dark #offer-banner .offer-card {
+        background: rgba(15, 23, 42, 0.78) !important;
+        border-color: rgba(251, 146, 60, 0.45) !important;
+        color: #f8fafc !important;
+      }
+      html.dark #offer-banner .offer-code {
+        background: #9a3412 !important;
+        color: #ffedd5 !important;
+      }
+      html.dark #offer-banner .offer-valid { color: #cbd5e1 !important; }
+      html.dark #offer-banner .offer-enroll { color: #fdba74 !important; }
+      .course-tab[aria-selected="false"] {
+        background-color: #f5f3ff !important;
+        border-color: #c4b5fd !important;
+        color: #5b21b6 !important;
+      }
+      .course-tab[aria-selected="false"]:hover {
+        background-color: #ede9fe !important;
+        border-color: #8b5cf6 !important;
+      }
+      .course-tab:focus-visible {
+        outline: 3px solid #0e7490;
+        outline-offset: 3px;
+      }
+      .course-tab[aria-selected="true"]:focus-visible {
+        background-color: #0e7490 !important;
+        border-color: #0e7490 !important;
+        color: #ffffff !important;
+      }
+      .course-tab[data-course-tab="udemy"][aria-selected="true"] {
+        background-color: #6d28d9 !important;
+        border-color: #6d28d9 !important;
+        color: #ffffff !important;
+      }
+      .course-tab[data-course-tab="udemy"][aria-selected="true"] span {
+        background-color: #4c1d95 !important;
+        color: #ffffff !important;
+      }
+      .course-tab[data-course-tab="udemy"][aria-selected="true"]:focus-visible {
+        background-color: #5b21b6 !important;
+        border-color: #5b21b6 !important;
+        color: #ffffff !important;
+      }
+      .course-tab[data-course-tab="youtube"][aria-selected="true"] {
+        background-color: #0e7490 !important;
+        border-color: #0e7490 !important;
+        color: #ffffff !important;
+      }
+      html.dark .course-tab[aria-selected="false"] {
+        background-color: #2e1065 !important;
+        border-color: #7c3aed !important;
+        color: #ddd6fe !important;
+      }
+      html.dark .course-tab[aria-selected="false"]:hover {
+        background-color: #4c1d95 !important;
+        border-color: #a78bfa !important;
+      }
+      html.dark .course-tab[aria-selected="false"] span {
+        background-color: #5b21b6 !important;
+        color: #ede9fe !important;
+      }
+      html.dark .course-tab:focus-visible {
+        outline-color: #67e8f9;
+      }
+      html.dark .course-tab[aria-selected="true"]:focus-visible {
+        background-color: #0e7490 !important;
+        border-color: #67e8f9 !important;
+        color: #ffffff !important;
+      }
+      html.dark .course-tab[data-course-tab="udemy"][aria-selected="true"] {
+        background-color: #7c3aed !important;
+        border-color: #a78bfa !important;
+        color: #ffffff !important;
+      }
+      html.dark .course-tab[data-course-tab="udemy"][aria-selected="true"] span {
+        background-color: #4c1d95 !important;
+        color: #ffffff !important;
+      }
+      html.dark .course-tab[data-course-tab="udemy"][aria-selected="true"]:focus-visible {
+        background-color: #6d28d9 !important;
+        border-color: #c4b5fd !important;
+        color: #ffffff !important;
+      }
+      html.dark .course-tab[data-course-tab="youtube"][aria-selected="true"] {
+        background-color: #155e75 !important;
+        border-color: #22d3ee !important;
+        color: #ffffff !important;
       }
 
       html.dark #offer-banner-dismiss {
         background: #0f172a !important;
         border-color: rgba(245, 158, 11, 0.5) !important;
         color: #f8fafc !important;
+      }
+      html.dark #offer-collapse-toggle {
+        background: rgba(15, 23, 42, 0.85) !important;
+        border-color: rgba(251, 146, 60, 0.55) !important;
+        color: #fed7aa !important;
       }
 
       html.dark #sun-icon {
@@ -147,6 +242,13 @@
       img {
         -webkit-user-drag: none;
         user-select: none;
+      }
+
+      #offer-collapse-toggle { display: none; }
+      @media (max-width: 639px) {
+        #offer-collapse-toggle { display: inline-flex; }
+        #offer-list { display: none; }
+        #offer-banner.offers-expanded #offer-list { display: grid; }
       }
     </style>
     <script type="application/ld+json">
@@ -218,7 +320,7 @@
           {
             "@type": "Course",
             "position": 5,
-            "name": "RAG Course",
+            "name": "Ultimate RAG for Developers",
             "description": "A practical, developer-focused course on building Retrieval-Augmented Generation (RAG) systems with Python. 90% hands-on practice and 10% theory, from a baseline RAG pipeline to production deployment.",
             "url": "https://www.youtube.com/playlist?list=PLJ1a2S34HAJ4",
             "provider": { "@type": "Organization", "name": "LoopKaka" }
@@ -227,16 +329,32 @@
             "@type": "Course",
             "position": 6,
             "name": "Sarvam AI Course for Beginners and Developers",
-            "description": "A practical Sarvam AI course for beginners and developers, available with coupon code NOVDEC2026.",
-            "url": "https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NOVDEC2026",
+            "description": "A practical Sarvam AI course for beginners and developers.",
+            "url": "https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NEWYEARSALE",
             "provider": { "@type": "Organization", "name": "Udemy" },
             "offers": {
               "@type": "Offer",
-              "name": "Udemy coupon NOVDEC2026",
+              "name": "Udemy coupon NEWYEARSALE",
               "category": "Udemy AI course coupon",
-              "url": "https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NOVDEC2026",
+              "url": "https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NEWYEARSALE",
               "availability": "https://schema.org/LimitedAvailability",
-              "priceValidUntil": "2026-12-08"
+              "priceValidUntil": "2027-01-14"
+            }
+          },
+          {
+            "@type": "Course",
+            "position": 7,
+            "name": "Spring AI for Beginners: No Prior AI Knowledge Required",
+            "description": "Get started with Spring AI from the ground up, with no prior AI knowledge required.",
+            "url": "https://www.udemy.com/course/spring-ai-for-beginners-no-prior-ai-knowledge-required/?couponCode=NEWYEARSALE",
+            "provider": { "@type": "Organization", "name": "Udemy" },
+            "offers": {
+              "@type": "Offer",
+              "name": "Udemy coupon NEWYEARSALE",
+              "category": "Udemy AI course coupon",
+              "url": "https://www.udemy.com/course/spring-ai-for-beginners-no-prior-ai-knowledge-required/?couponCode=NEWYEARSALE",
+              "availability": "https://schema.org/LimitedAvailability",
+              "priceValidUntil": "2027-01-13"
             }
           }
         ]
@@ -262,31 +380,40 @@
       class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl"
     >
       <div id="offer-banner" class="border-b border-amber-300 bg-amber-100">
-        <div
-          class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 text-sm font-bold text-slate-800 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
-        >
-          <p>
-            Sarvam AI Udemy Course coupon
-            <span class="font-black text-orange-700">NOVDEC2026</span>.
-            Valid till 8th December 2026.
-          </p>
-          <div class="flex shrink-0 items-center gap-3">
-            <a
-              href="https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NOVDEC2026"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-lg bg-orange-600 px-4 py-2 text-xs font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-orange-700"
-            >
-              Enroll Here
-            </a>
-            <button
-              id="offer-banner-dismiss"
-              type="button"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-orange-300 bg-white text-lg leading-none text-slate-700 transition hover:border-orange-500 hover:text-orange-700"
-              aria-label="Dismiss Sarvam AI course offer"
-            >
-              &times;
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div class="flex shrink-0 items-center gap-3 lg:w-auto">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-lg text-white shadow-sm" aria-hidden="true">✦</span>
+            <div>
+              <p class="offer-kicker text-[10px] font-black uppercase tracking-[0.18em] text-orange-800">Limited time</p>
+              <p class="text-sm font-black text-slate-900">Udemy offers</p>
+            </div>
+            <button id="offer-collapse-toggle" type="button" aria-expanded="false" aria-controls="offer-list" class="ml-auto items-center gap-1 rounded-full border border-orange-300 bg-white/80 px-3 py-1.5 text-xs font-extrabold text-orange-800">
+              <span>2 offers</span><span id="offer-collapse-icon" aria-hidden="true">⌄</span>
             </button>
+            <button id="offer-banner-dismiss" type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-orange-300 bg-white text-lg leading-none text-slate-700 transition hover:border-orange-500 hover:text-orange-700" aria-label="Dismiss Udemy course offers">&times;</button>
+          </div>
+          <div id="offer-list" class="grid flex-1 gap-2 sm:grid-cols-2">
+            <!-- Add one offer card per active course coupon. -->
+            <div class="offer-card flex min-w-0 items-center justify-between gap-3 rounded-xl border border-orange-200 bg-white/85 px-3 py-2 shadow-sm">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-extrabold text-slate-900">Spring AI for Beginners</p>
+                <p class="offer-valid mt-1 text-[11px] font-semibold text-slate-500">Ends 13 Jan 2027</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <span class="offer-code rounded-md bg-orange-100 px-2 py-1 text-xs font-black tracking-wide text-orange-800">NEWYEARSALE</span>
+                <a href="https://www.udemy.com/course/spring-ai-for-beginners-no-prior-ai-knowledge-required/?couponCode=NEWYEARSALE" target="_blank" rel="noopener noreferrer" class="offer-enroll text-xs font-black text-orange-700 hover:underline">Get offer →</a>
+              </div>
+            </div>
+            <div class="offer-card flex min-w-0 items-center justify-between gap-3 rounded-xl border border-orange-200 bg-white/85 px-3 py-2 shadow-sm">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-extrabold text-slate-900">Sarvam AI</p>
+                <p class="offer-valid mt-1 text-[11px] font-semibold text-slate-500">Ends 14 Jan 2027</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <span class="offer-code rounded-md bg-orange-100 px-2 py-1 text-xs font-black tracking-wide text-orange-800">NEWYEARSALE</span>
+                <a href="https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NEWYEARSALE" target="_blank" rel="noopener noreferrer" class="offer-enroll text-xs font-black text-orange-700 hover:underline">Get offer →</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -505,9 +632,14 @@
             </div>
           </div>
 
-          <!-- To add future courses, duplicate one article below and update the label, title, description, and link. -->
-          <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Course platforms">
+            <button type="button" role="tab" aria-selected="true" data-course-tab="youtube" class="course-tab rounded-full border border-loop-teal bg-loop-teal px-5 py-2 text-sm font-bold text-white">YouTube</button>
+            <button type="button" role="tab" aria-selected="false" data-course-tab="udemy" class="course-tab rounded-full border border-violet-300 bg-violet-50 px-5 py-2 text-sm font-bold text-violet-900 transition">Udemy <span class="ml-1 rounded-full bg-violet-200 px-2 py-0.5 text-xs text-violet-900">2</span></button>
+          </div>
+          <!-- Add courses as articles and set data-platform to youtube or udemy. -->
+          <div id="course-grid" class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <article
+              data-platform="youtube"
               class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
@@ -534,6 +666,7 @@
             </article>
 
             <article
+              data-platform="youtube"
               class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
@@ -560,6 +693,7 @@
             </article>
 
             <article
+              data-platform="youtube"
               class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
@@ -586,6 +720,7 @@
             </article>
 
             <article
+              data-platform="youtube"
               class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
@@ -612,6 +747,7 @@
             </article>
 
             <article
+              data-platform="youtube"
               class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
@@ -622,7 +758,7 @@
                 <span class="text-sm font-bold text-slate-500">AI</span>
               </div>
               <h3 class="mt-5 text-xl font-black text-slate-950">
-                RAG Course
+                Ultimate RAG for Developers
               </h3>
               <p class="mt-3 min-h-20 text-sm leading-7 text-slate-600">
                 Build Retrieval-Augmented Generation (RAG) systems with Python
@@ -640,7 +776,8 @@
             </article>
 
             <article
-              class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft md:col-span-2 xl:col-span-1"
+              data-platform="udemy"
+              class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
             >
               <div class="flex items-start justify-between gap-4">
                 <span
@@ -656,22 +793,31 @@
                 Udemy AI course for beginners and developers with a practical
                 English-first approach to Sarvam AI.
               </p>
-              <div
-                class="mt-5 rounded-lg border border-loop-green/30 bg-loop-green/10 px-4 py-3 text-sm font-bold text-slate-800"
-              >
-                Coupon:
-                <span class="font-black text-loop-green">NOVDEC2026</span>
-                <span class="mt-1 block text-xs font-bold text-slate-600">
-                  Valid till 8th December 2026.
-                </span>
+              <div class="mt-5 rounded-lg border border-loop-green/30 bg-loop-green/10 px-4 py-3 text-sm font-bold text-slate-800">
+                Coupon: <span class="font-black text-loop-green">NEWYEARSALE</span>
+                <span class="mt-1 block text-xs font-bold text-slate-600">Valid till 14 January 2027.</span>
               </div>
               <a
-                href="https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NOVDEC2026"
+                href="https://www.udemy.com/course/sarvam-ai-course-for-beginners-developers-90-practical/?couponCode=NEWYEARSALE"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mt-6 inline-flex text-sm font-black text-loop-plum hover:text-loop-coral"
                 >View course</a
               >
+            </article>
+
+            <article data-platform="udemy" class="rounded-lg border border-slate-200 bg-paper p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+              <div class="flex items-start justify-between gap-4">
+                <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-violet-700">Udemy</span>
+                <span class="text-sm font-bold text-slate-500">AI</span>
+              </div>
+              <h3 class="mt-5 text-xl font-black text-slate-950">Spring AI for Beginners: No Prior AI Knowledge Required</h3>
+              <p class="mt-3 min-h-20 text-sm leading-7 text-slate-600">Get started with Spring AI from the ground up, with no prior AI knowledge required.</p>
+              <div class="mt-5 rounded-lg border border-loop-green/30 bg-loop-green/10 px-4 py-3 text-sm font-bold text-slate-800">
+                Coupon: <span class="font-black text-loop-green">NEWYEARSALE</span>
+                <span class="mt-1 block text-xs font-bold text-slate-600">Valid till 13 January 2027.</span>
+              </div>
+              <a href="https://www.udemy.com/course/spring-ai-for-beginners-no-prior-ai-knowledge-required/?couponCode=NEWYEARSALE" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex text-sm font-black text-loop-plum hover:text-loop-coral">View course</a>
             </article>
           </div>
         </div>
@@ -785,5 +931,35 @@
     </footer>
     <script src="assets/theme.js"></script>
     <script src="assets/protect-images.js"></script>
+    <script>
+      const courseTabs = document.querySelectorAll("[data-course-tab]");
+      const courseCards = document.querySelectorAll("#course-grid [data-platform]");
+      courseTabs.forEach((tab) => tab.addEventListener("click", () => {
+        const platform = tab.dataset.courseTab;
+        courseTabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.classList.toggle("bg-loop-teal", selected);
+          item.classList.toggle("text-white", selected);
+          item.classList.toggle("border-loop-teal", selected);
+          item.classList.toggle("bg-white", !selected);
+          item.classList.toggle("text-slate-700", !selected);
+          item.classList.toggle("border-slate-300", !selected);
+        });
+        courseCards.forEach((card) => {
+          card.hidden = card.dataset.platform !== platform;
+        });
+      }));
+      document.getElementById("offer-banner-dismiss").addEventListener("click", () => {
+        document.getElementById("offer-banner").hidden = true;
+      });
+      const offerCollapseToggle = document.getElementById("offer-collapse-toggle");
+      offerCollapseToggle.addEventListener("click", () => {
+        const expanded = offerCollapseToggle.getAttribute("aria-expanded") !== "true";
+        offerCollapseToggle.setAttribute("aria-expanded", String(expanded));
+        document.getElementById("offer-banner").classList.toggle("offers-expanded", expanded);
+        document.getElementById("offer-collapse-icon").textContent = expanded ? "⌃" : "⌄";
+      });
+    </script>
   </body>
 </html>
